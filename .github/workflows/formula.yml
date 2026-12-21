@@ -14,26 +14,30 @@ env:
 
 jobs:
   audit:
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v5
       - name: Register this checkout as the tap under test
-        run: brew tap cliecy/tap "$GITHUB_WORKSPACE"
+        run: |
+          brew tap cliecy/tap "$GITHUB_WORKSPACE"
+          if brew help trust >/dev/null 2>&1; then brew trust cliecy/tap; fi
       - name: Audit and style formulae
         run: |
           brew audit --strict --new --online cliecy/tap/proxytop cliecy/tap/cc-switch-ui
           brew style --formula cliecy/tap/proxytop cliecy/tap/cc-switch-ui
       - name: Audit and style cask
         run: |
-          brew audit --cask --strict --online cliecy/tap/proxytop-app
-          brew style --cask cliecy/tap/proxytop-app
+          brew audit --cask --strict --online cliecy/tap/proxytop-app cliecy/tap/workspacemenu
+          brew style --cask cliecy/tap/proxytop-app cliecy/tap/workspacemenu
 
   test:
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v5
       - name: Register this checkout as the tap under test
-        run: brew tap cliecy/tap "$GITHUB_WORKSPACE"
+        run: |
+          brew tap cliecy/tap "$GITHUB_WORKSPACE"
+          if brew help trust >/dev/null 2>&1; then brew trust cliecy/tap; fi
       - name: Check runner architecture
         run: test "$(uname -m)" = "arm64"
       - name: Install and test formulae
@@ -44,6 +48,13 @@ jobs:
           brew test cc-switch-ui
       - name: Install and verify cask
         run: |
-          brew install --cask cliecy/tap/proxytop-app
+          brew install --cask cliecy/tap/proxytop-app cliecy/tap/workspacemenu
           test -d "/Applications/Proxytop.app"
           test -x "/Applications/Proxytop.app/Contents/Resources/proxytop"
+          app=/Applications/WorkspaceMenu.app
+          codesign --verify --deep --strict --all-architectures -R='certificate leaf = H"023CC7CEA7444E627E10493B3E5AF8B57D8EBCCE"' "$app"
+          test "$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")" = "$(brew list --cask --versions workspacemenu | awk '{print $2}')"
+          test "$(plutil -extract CFBundleIdentifier raw "$app/Contents/Info.plist")" = local.cliecy.WorkspaceMenu
+          for arch in arm64 x86_64; do
+            lipo "$app/Contents/MacOS/WorkspaceMenu" -verify_arch "$arch"
+          done

@@ -26,6 +26,22 @@ The Proxytop **menu bar app** is distributed as a cask:
 brew install --cask cliecy/tap/proxytop-app
 ```
 
+### WorkspaceMenu
+
+Install on macOS 14 or later (Apple silicon or Intel).
+
+```sh
+brew install --cask cliecy/tap/workspacemenu
+```
+
+If Homebrew asks for trust, review the [cask](Casks/workspacemenu.rb) first. You can limit trust to this one package with `brew trust --cask cliecy/tap/workspacemenu`.
+
+Quit the app before updating with `brew update && brew upgrade --cask cliecy/tap/workspacemenu`.
+Homebrew verifies the release ZIP. For the first launch, see the
+[installation and Accessibility guide](https://github.com/cliecy/WorkspaceMenu#install)
+or [中文安装指南](https://github.com/cliecy/WorkspaceMenu/blob/main/README.zh-CN.md#安装).
+The app is self-signed without Apple notarization. Keep your existing AeroSpace configuration.
+
 ## Packages
 
 | Formula | Upstream | Description |
@@ -35,21 +51,21 @@ brew install --cask cliecy/tap/proxytop-app
 
 | Cask | Upstream | Description |
 | --- | --- | --- |
+| `workspacemenu` | [cliecy/WorkspaceMenu](https://github.com/cliecy/WorkspaceMenu) | Menu bar workspace and window manager |
 | `proxytop-app` | [cliecy/proxytop](https://github.com/cliecy/proxytop) | macOS menu bar proxy / VPN / network path inspector |
 
 Formulae and casks use immutable upstream releases and are updated by pull
 request. A package is only added after it has a versioned upstream release, a
 clean installation path, and a meaningful Homebrew test.
 
-> **Note:** the app cask is currently unsigned, so Gatekeeper blocks the first
-> launch of a downloaded build, and it requires macOS 14 (Sonoma) or newer.
-> Open it once with right-click → Open, or run:
-> `xattr -dr com.apple.quarantine "/Applications/Proxytop.app"`
+> **Proxytop** requires macOS 14 or newer. For first-launch prompts, see
+> [Apple’s instructions](https://support.apple.com/en-us/102445).
 
 ## Maintenance
 
-The scheduled updater checks upstream releases daily and opens a pull request
-when a new version is available. Changes are reviewed before merging.
+After a stable WorkspaceMenu release, run `ruby scripts/update-workspacemenu.rb`.
+It verifies the ZIP against its published checksum. Review the version and SHA-256
+change in a pull request. The tap has no scheduled updater.
 
 This is an unofficial tap. Review package changes before trusting the tap as a
 whole.
