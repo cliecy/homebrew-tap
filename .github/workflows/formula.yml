@@ -70,6 +70,7 @@ jobs:
             lipo "$app/Contents/MacOS/$(plutil -extract CFBundleExecutable raw "$app/Contents/Info.plist")" -verify_arch arm64
           }
           check_bundle monitorblock MonitorBlock local.cliecy.MonitorBlock
+          codesign --verify --strict -R='certificate leaf = H"79D96C97B0E922507C72395C79D28BBF56BB30BD"' /Applications/MonitorBlock.app
           check_bundle gtop-gui GTop com.cliecy.gtop
           check_bundle pdf-toolkit "PDF Toolkit" com.pdftoolkit.app
           check_bundle marginalia Marginalia com.cliecy.marginalia
