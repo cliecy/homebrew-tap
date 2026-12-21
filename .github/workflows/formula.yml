@@ -23,12 +23,20 @@ jobs:
           if brew help trust >/dev/null 2>&1; then brew trust cliecy/tap; fi
       - name: Audit and style formulae
         run: |
-          brew audit --strict --new --online cliecy/tap/proxytop cliecy/tap/cc-switch-ui
-          brew style --formula cliecy/tap/proxytop cliecy/tap/cc-switch-ui
-      - name: Audit and style cask
+          formulae=(cliecy/tap/{proxytop,cc-switch-ui,gtop-tui})
+          brew audit --strict --new --online "${formulae[@]}"
+          brew style --formula "${formulae[@]}"
+      - name: Audit and style casks
         run: |
-          brew audit --cask --strict --online cliecy/tap/proxytop-app cliecy/tap/workspacemenu
-          brew style --cask cliecy/tap/proxytop-app cliecy/tap/workspacemenu
+          casks=(cliecy/tap/{proxytop-app,workspacemenu,monitorblock,gtop-gui,pdf-toolkit})
+          brew audit --cask --strict --online "${casks[@]}"
+          # Only 0.2.5 has conflicting plist and Mach-O deployment targets.
+          if grep -q 'version "0.2.5"' Casks/marginalia.rb; then
+            brew audit --cask --strict --online --except=min_os cliecy/tap/marginalia
+          else
+            brew audit --cask --strict --online cliecy/tap/marginalia
+          fi
+          brew style --cask "${casks[@]}" cliecy/tap/marginalia
 
   test:
     runs-on: macos-15
@@ -46,9 +54,29 @@ jobs:
           brew test proxytop
           brew install --build-from-source cliecy/tap/cc-switch-ui
           brew test cc-switch-ui
-      - name: Install and verify cask
+          brew install --build-from-source cliecy/tap/gtop-tui
+          brew test cliecy/tap/gtop-tui
+      - name: Install and verify casks
         run: |
-          brew install --cask cliecy/tap/proxytop-app cliecy/tap/workspacemenu
+          brew install --cask cliecy/tap/{proxytop-app,workspacemenu,monitorblock,gtop-gui,pdf-toolkit,marginalia}
+          check_bundle() {
+            local token="$1" app="/Applications/$2.app" identifier="$3" version
+            version="$(brew list --cask --versions "$token" | awk '{print $2}')"
+            # Upstream GTop 1.1.1 was a packaging-only release.
+            if [[ "$token" == gtop-gui && "$version" == 1.1.1 ]]; then version=1.1.0; fi
+            codesign --verify --deep --strict --all-architectures "$app"
+            test "$(plutil -extract CFBundleIdentifier raw "$app/Contents/Info.plist")" = "$identifier"
+            test "$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")" = "$version"
+            lipo "$app/Contents/MacOS/$(plutil -extract CFBundleExecutable raw "$app/Contents/Info.plist")" -verify_arch arm64
+          }
+          check_bundle monitorblock MonitorBlock local.cliecy.MonitorBlock
+          check_bundle gtop-gui GTop com.cliecy.gtop
+          check_bundle pdf-toolkit "PDF Toolkit" com.pdftoolkit.app
+          check_bundle marginalia Marginalia com.cliecy.marginalia
+          if grep -q 'version "0.2.5"' Casks/marginalia.rb; then
+            xcrun vtool -show-build /Applications/Marginalia.app/Contents/MacOS/Marginalia | grep -F 'minos 13.0'
+            grep -q 'depends_on macos: :ventura' Casks/marginalia.rb
+          fi
           test -d "/Applications/Proxytop.app"
           test -x "/Applications/Proxytop.app/Contents/Resources/proxytop"
           app=/Applications/WorkspaceMenu.app
