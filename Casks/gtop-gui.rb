@@ -1,6 +1,6 @@
 cask "gtop-gui" do
-  version "1.1.1"
-  sha256 "8df9125e872675a1308a812d84fadbb367e5a2d6a2d1d265858a855c23e8f80a"
+  version "1.1.2"
+  sha256 "ef1d0865cf56b3491c2bd90eb6543420656b3fae63a645f85462ffc413cd114f"
 
   url "https://github.com/cliecy/gtop-gui/releases/download/v#{version}/GTop-#{version}.dmg"
   name "GTop"
@@ -13,8 +13,4 @@ cask "gtop-gui" do
   app "GTop.app"
 
   uninstall quit: "com.cliecy.gtop"
-
-  caveats <<~EOS
-    The upstream 1.1.1 disk image contains GTop.app reporting version 1.1.0.
-  EOS
 end
