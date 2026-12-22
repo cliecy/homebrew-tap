@@ -1,9 +1,9 @@
 cask "pdf-toolkit" do
   arch arm: "aarch64", intel: "x64"
 
-  version "1.2.3"
-  sha256 arm:   "a0e040cc2181a109bbbd98748dec9fab9ac9e975c0e6da036a22fdbc4453cfb7",
-         intel: "d6338b7a919e390eed89a9d8e6f2098ebf351aa387307623cfb195f45e6a8264"
+  version "1.2.4"
+  sha256 arm:   "8b6e30fcb46c20a6ff9571ecb1134e2658b0f599514b49722e05d6f7792ce30f",
+         intel: "fe874b548bf22555a5643ad2fbb318802362d5eca069f80274689cfbc8d270a3"
 
   url "https://github.com/cliecy/PDF_Processing_Rust/releases/download/app-v#{version}/PDF.Toolkit_#{version}_#{arch}.dmg"
   name "PDF Toolkit"
