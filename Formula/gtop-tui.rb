@@ -3,8 +3,8 @@ class GtopTui < Formula
 
   desc "Terminal GPU and Slurm monitor for remote hosts over SSH"
   homepage "https://github.com/cliecy/gtop-tui"
-  url "https://github.com/cliecy/gtop-tui/archive/refs/tags/v0.2.1.tar.gz"
-  sha256 "52f9b76b76beab76f3b894355679891b18aa135bce7215d2a897e32358b0de42"
+  url "https://github.com/cliecy/gtop-tui/archive/refs/tags/v1.0.0.tar.gz"
+  sha256 "c58b3b845420fd89773e4575e1134e7cf81570f442efaa5e0b6f883d99bca536"
   license "MIT"
 
   depends_on "python@3.13"
