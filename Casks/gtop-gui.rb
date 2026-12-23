@@ -1,6 +1,6 @@
 cask "gtop-gui" do
-  version "1.1.2"
-  sha256 "ef1d0865cf56b3491c2bd90eb6543420656b3fae63a645f85462ffc413cd114f"
+  version "2.0.0"
+  sha256 "c1c368a7c1ed7cec906fd106006e158592946b733275e95b9422e7815f794723"
 
   url "https://github.com/cliecy/gtop-gui/releases/download/v#{version}/GTop-#{version}.dmg"
   name "GTop"
