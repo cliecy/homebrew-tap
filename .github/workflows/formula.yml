@@ -28,15 +28,9 @@ jobs:
           brew style --formula "${formulae[@]}"
       - name: Audit and style casks
         run: |
-          casks=(cliecy/tap/{proxytop-app,workspacemenu,monitorblock,gtop-gui,pdf-toolkit})
+          casks=(cliecy/tap/{proxytop-app,workspacemenu,monitorblock,gtop-gui,pdf-toolkit,marginalia})
           brew audit --cask --strict --online "${casks[@]}"
-          # Only 0.2.5 has conflicting plist and Mach-O deployment targets.
-          if grep -q 'version "0.2.5"' Casks/marginalia.rb; then
-            brew audit --cask --strict --online --except=min_os cliecy/tap/marginalia
-          else
-            brew audit --cask --strict --online cliecy/tap/marginalia
-          fi
-          brew style --cask "${casks[@]}" cliecy/tap/marginalia
+          brew style --cask "${casks[@]}"
 
   test:
     runs-on: macos-15
@@ -62,8 +56,6 @@ jobs:
           check_bundle() {
             local token="$1" app="/Applications/$2.app" identifier="$3" version
             version="$(brew list --cask --versions "$token" | awk '{print $2}')"
-            # Upstream GTop 1.1.1 was a packaging-only release.
-            if [[ "$token" == gtop-gui && "$version" == 1.1.1 ]]; then version=1.1.0; fi
             codesign --verify --deep --strict --all-architectures "$app"
             test "$(plutil -extract CFBundleIdentifier raw "$app/Contents/Info.plist")" = "$identifier"
             test "$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")" = "$version"
@@ -74,10 +66,6 @@ jobs:
           check_bundle gtop-gui GTop com.cliecy.gtop
           check_bundle pdf-toolkit "PDF Toolkit" com.pdftoolkit.app
           check_bundle marginalia Marginalia com.cliecy.marginalia
-          if grep -q 'version "0.2.5"' Casks/marginalia.rb; then
-            xcrun vtool -show-build /Applications/Marginalia.app/Contents/MacOS/Marginalia | grep -F 'minos 13.0'
-            grep -q 'depends_on macos: :ventura' Casks/marginalia.rb
-          fi
           test -d "/Applications/Proxytop.app"
           test -x "/Applications/Proxytop.app/Contents/Resources/proxytop"
           app=/Applications/WorkspaceMenu.app

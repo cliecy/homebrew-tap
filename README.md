@@ -15,9 +15,9 @@ Install Cliecy’s macOS apps and terminal tools with Homebrew. Copy the command
 | [WorkspaceMenu](https://github.com/cliecy/WorkspaceMenu) · 工作区管理 | `brew install --cask cliecy/tap/workspacemenu` | Apple silicon + Intel · macOS 14+ |
 | [Proxytop](https://github.com/cliecy/proxytop) · 菜单栏网络监控 | `brew install --cask cliecy/tap/proxytop-app` | Apple silicon · macOS 14+ |
 
-GTop 1.1.1 added a DMG download. The app inside still reports 1.1.0. The GUI and terminal versions can coexist.
+The GTop GUI and terminal versions can coexist.
 
-GTop 1.1.1 新增了 DMG 下载，应用内仍显示 1.1.0。图形版和终端版可以同时安装。
+GTop 图形版和终端版可以同时安装。
 
 ## Terminal tools · 命令行工具
 
