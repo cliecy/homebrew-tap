@@ -1,6 +1,6 @@
 cask "workspacemenu" do
-  version "1.3.8"
-  sha256 "89b04e7dbab96b608413a47ec6ccc6ee427fc5c310db9d3c99f12d2b02b0f455"
+  version "2.0.0"
+  sha256 "14601b71f0b7de5e14416fda955d87996303b88d10a618a67eda9758b01a7d7a"
 
   url "https://github.com/cliecy/WorkspaceMenu/releases/download/v#{version}/WorkspaceMenu-#{version}-macOS-universal.zip"
   name "WorkspaceMenu"
