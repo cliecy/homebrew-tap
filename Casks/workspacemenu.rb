@@ -17,6 +17,7 @@ cask "workspacemenu" do
     WorkspaceMenu is self-signed and has no Apple notarization.
     For built-in window management, enable WorkspaceMenu in
     System Settings > Privacy & Security > Accessibility.
-    Quit WorkspaceMenu before upgrading.
+    WorkspaceMenu can stay open during an upgrade: Homebrew quits it and
+    opens it again. If Homebrew says it did not quit, quit and reopen it.
   EOS
 end
