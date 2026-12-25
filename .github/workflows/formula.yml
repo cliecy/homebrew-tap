@@ -31,6 +31,12 @@ jobs:
           casks=(cliecy/tap/{proxytop-app,workspacemenu,monitorblock,gtop-gui,pdf-toolkit,marginalia})
           brew audit --cask --strict --online "${casks[@]}"
           brew style --cask "${casks[@]}"
+          # The cask can give Macs with Intel another version of WorkspaceMenu.
+          brew audit --cask --strict --online --arch=intel cliecy/tap/workspacemenu
+      - name: Test the WorkspaceMenu update script
+        run: ruby test/update_workspacemenu_test.rb
+      - name: Check every WorkspaceMenu download
+        run: scripts/check-workspacemenu.sh
 
   test:
     runs-on: macos-15
@@ -68,10 +74,4 @@ jobs:
           check_bundle marginalia Marginalia com.cliecy.marginalia
           test -d "/Applications/Proxytop.app"
           test -x "/Applications/Proxytop.app/Contents/Resources/proxytop"
-          app=/Applications/WorkspaceMenu.app
-          codesign --verify --deep --strict --all-architectures -R='certificate leaf = H"023CC7CEA7444E627E10493B3E5AF8B57D8EBCCE"' "$app"
-          test "$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")" = "$(brew list --cask --versions workspacemenu | awk '{print $2}')"
-          test "$(plutil -extract CFBundleIdentifier raw "$app/Contents/Info.plist")" = local.cliecy.WorkspaceMenu
-          for arch in arm64 x86_64; do
-            lipo "$app/Contents/MacOS/WorkspaceMenu" -verify_arch "$arch"
-          done
+          scripts/check-workspacemenu.sh --app /Applications/WorkspaceMenu.app "$(brew list --cask --versions workspacemenu | awk '{print $2}')"

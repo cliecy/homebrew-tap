@@ -7,6 +7,11 @@ cask "workspacemenu" do
   desc "Menu bar workspace and window manager with built-in tiling"
   homepage "https://github.com/cliecy/WorkspaceMenu"
 
+  livecheck do
+    url :url
+    regex(/^v?(#{version.major}(?:\.\d+)+)$/i)
+  end
+
   depends_on macos: :sonoma
 
   app "WorkspaceMenu.app"

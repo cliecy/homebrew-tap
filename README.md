@@ -48,4 +48,4 @@ brew upgrade cliecy/tap/gtop-tui
 
 Use versioned upstream releases and verify every architecture’s checksum. Submit changes by pull request. CI audits the packages, tests each formula and verifies the installed Mac apps without opening them. Keep SSH configurations, notes and workspace settings intact.
 
-After a stable WorkspaceMenu release, run `ruby scripts/update-workspacemenu.rb`. It checks the published SHA-256 before updating the cask. The tap has no scheduled updater.
+After a stable WorkspaceMenu release, run `ruby scripts/update-workspacemenu.rb`. It checks the published SHA-256 before updating the cask. It takes the newest stable release with the same first number, so a cask with versions 2 and 3 gets both updated, and version 3 never replaces version 2. The tap has no scheduled updater.
