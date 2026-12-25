@@ -1,9 +1,9 @@
 cask "marginalia" do
   arch arm: "arm64", intel: "amd64"
 
-  version "1.0.1"
-  sha256 arm:   "15579f7b380b8457451900a32c800f5f73c6465fccd56bef791158401be75440",
-         intel: "de7767c7b1eb3db2e2bea16cd888b51e3fa08d09d896bebfad8491c8e06c39f6"
+  version "1.0.2"
+  sha256 arm:   "ef43b13440ba17b204fc4980441874ba7d51af8b9289bb1ccb706c77c59d783e",
+         intel: "b8bc80c84f968b350b21a1bf967d537e0c4c7b2d1f68df7a1367ac95629e01fb"
 
   url "https://github.com/cliecy/Marginalia/releases/download/v#{version}/marginalia-#{version}-#{arch}.dmg"
   name "Marginalia"
