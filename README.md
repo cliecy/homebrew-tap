@@ -35,8 +35,8 @@ If Homebrew asks for trust, inspect the [cask](Casks) or [formula](Formula) firs
 
 ## Updates · 升级
 
-Quit the app first. Replace the package name below to update another tool.
-升级前先退出应用。按需替换下面示例里的软件名。
+Mac apps can stay open: Homebrew should quit them and open them again after the upgrade. If it says an app did not quit, quit it and open it again yourself. Replace the package name below to update another tool.
+Mac 应用可以开着，Homebrew 应该会先退出它们，升级后再打开。如果提示某个应用没能退出，请自己退出再打开。按需替换下面示例里的软件名。
 
 ```sh
 brew update
